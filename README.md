@@ -1,8 +1,8 @@
 # Exact Lovász $\vartheta(\bar{G})$ Thresholds in Triangle-Free Graphs
 
-**AIRR Record:** `ARR-2026-2PA0G2V562WG5WPN` v1  
+**AIRR Record:** `ARR-2026-4JBKA025H7830A0G` v1  
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden)  
-**Canonical Record:** https://airr.science/papers/ARR-2026-2PA0G2V562WG5WPN/  
+**Canonical Record:** https://airr.science/papers/ARR-2026-4JBKA025H7830A0G/  
 **License:** MIT (code) / CC-BY-4.0 (manuscript) / CC0-1.0 (data & metadata)
 
 ## Main Results
