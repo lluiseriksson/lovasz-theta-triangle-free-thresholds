@@ -1,0 +1,827 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{seqsplit}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Exact Lovasz theta(Gbar) Thresholds in Triangle-Free Graphs: Gauss-Dickson Quartic Rigidity, the Binary Weil-Kloosterman Family U(16\textasciicircum k), Exhaustive Circulant Minimality at n=40, and a Certified 36-Vertex Record},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\thbar}{\vartheta(\bar{G})}
+\newcommand{\thhoff}{\vartheta_{\mathrm{Hoff}}(\bar{G})}
+
+\title{\textbf{Exact Lov\'asz $\vartheta(\bar{G})$ Thresholds in Triangle-Free Graphs:\\
+Gauss--Dickson Quartic Rigidity, the Binary Weil--Kloosterman Family $U(16^k)$,\\
+Exhaustive Circulant Minimality at $n=40$, and a Certified $36$-Vertex Record}}
+
+\author{Lluis Eriksson\\[4pt]
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026\\[4pt]
+\small AIRR Record \texttt{ARR-2026-2PA0G2V562WG5WPN} (v1)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a triangle-free graph $G$ ($\omega(G) \le 2$), the Lov\'asz sandwich theorem places the
+complement Lov\'asz number—equivalently, the strict vector chromatic number $\chi'_v(G) = \thbar$—between
+$2$ and $\chi(G)$. Motivated by the extremal problem of constructing small triangle-free graphs
+exceeding the threshold $\thbar > 3$ (MathOverflow~\#240116, where explicit Cayley constructions on
+$\Z_2^{11}$ use $1{,}024$ vertices and the smallest known triangle-free strongly regular graph above $3$
+is Hoffman--Singleton on $50$ vertices), we establish six structural, algebraic, and formally certified
+theorems spanning cyclotomic number theory, Kloosterman spectral theory, semidefinite optimization,
+and quantum contextuality. First, via Gauss--Dickson cyclotomic numbers ($16(0,0)_4 = p - 11 - 6a = 0
+\iff (a-3)^2 + b^2 = 20$), we prove that among \emph{all} primes $p \equiv 1 \pmod 8$, exactly two
+quartic-residue graphs $G_p^{(4)} = \Cay(\F_p, H_4)$ are triangle-free: $p = 17$ ($\thbar = 2.376603 < 3$)
+and $p = 41$ ($\thbar = 3.052602 > 3$, exact by edge-transitivity). For $G_{41}$, the Gauss-period
+minimal polynomial $(x - 10)(x^4 + x^3 - 15x^2 + 18x - 4)$ obeys the one-line integer positivity
+identity $f(-5-t) = t^4 + 19t^3 + 120t^2 + 257t + 31 > 0$ ($\forall t \ge 0$), yielding the closed-form
+rational SDP certificate $Q_{41} = 49 I_{41} + 10 A_{41} \succ 0$ with $\mathrm{Sum}(Q_{41})/\Tr(Q_{41})
+= 149/49 > 3$, and $G_{41} - v$ ($n = 40$) already exceeds $3$ ($2437/812 > 3$). Second, we construct
+the infinite unitary-norm family $U(q^2) = \Cay(\F_{q^2}, \{x : x^{q+1} = 1\})$ for all prime powers
+$q \equiv 1 \pmod 3$, prove in three lines that $U(q^2)$ is unconditionally triangle-free, and combine
+edge-transitivity with the Lachaud--Wolfmann binary Kloosterman spectrum ($\lambda_{\min} = -(2^{k+1}-1)$)
+to obtain the exact closed-form rational law
+$\vartheta(\overline{U(16^k)}) = 2^k(2^k+2)/(2^{k+1}-1) \sim \frac{1}{2}n^{1/4} \to \infty$ for all
+$k \ge 1$ ($8/3, 24/7, 16/3, 288/31, \dots$), alongside the general Weil lower bound
+$\vartheta(\overline{U(q^2)}) \ge 1 + \frac{1}{2}n^{1/4} + \frac{1}{2}n^{-1/4}$ (crossing $4$ at
+$q = 31$, and at $n = 277$ via the sextic cyclotomic graph $G_{277}^{(6)}$ with $\thbar = 4.4469$).
+Third, combining Cauchy interlacing on induced stars $K_{1,\Delta}$ with the cubic moment
+$\Tr(A^3) = 0$, we prove universal regular barriers ($d \ge 5$, $n > t(t-1)^2$ for $G \not\cong K_{d,d}$,
+hence $n \ge 16$ for $\thhoff > 3$) and non-regular primal bounds. Fourth, an exhaustive filter-free sweep
+over all $23{,}960$ nonempty triangle-free circulants on $5 \le n \le 41$ (containing $1{,}898$
+inclusion-maximal sets) proves that $n = 40$ ($G_{40}$, $d = 11$, $\thbar = 3.027065 > 3$, zero-float
+rational certificate $3785/1251 > 3$) is the exact circulant minimum for $\thbar > 3$—exhibiting a
+dramatic $+0.805$ Hoffman--Lov\'asz separation ($\thhoff = 20/9 < 3 < \thbar$)—while $n = 41$ ($G_{41}$)
+is the exact circulant minimum for $\thhoff > 3$. Fifth, we prove that this Hoffman--Lov\'asz separation
+is \emph{arbitrarily large} on vertex-transitive triangle-free Cayley graphs: the Cartesian product
+$G_{k,m} = U(16^k) \mathbin{\square} K_{m,m}$ simultaneously achieves $\vartheta_{\mathrm{Hoff}}(\overline{G_{k,m}})
+< 2 + \varepsilon$ and $\vartheta(\overline{G_{k,m}}) > M$ for every $\varepsilon > 0$ and $M > 0$. Sixth,
+via dual-guided semidefinite pruning from the Gewirtz graph ($n = 56$), we construct a $36$-vertex,
+$148$-edge triangle-free record graph $G_{36}$ certified bilaterally over $\Q$ by exact rational $LDL^\top$
+factorizations ($36/36$ positive pivots in both primal $Q_{36}$ and dual $U_{36}$:
+$3{,}006{,}271/1{,}000{,}577 = 3.004537 \le \vartheta(\bar{G}_{36}) < 75{,}143/25{,}000 = 3.00572$),
+whose complement $\bar{G}_{36}$ ($482$ exclusivity edges, $\alpha(\bar{G}_{36}) = 2$) yields a $36$-vertex
+co-triangle-free Cabello--Severini--Winter quantum contextuality witness with ratio $> 3/2$. All core
+structural theorems and kernel-\texttt{decide} graph certificates are verified in standalone Mathlib-free
+Lean~4.36.0 ($21$ theorems, \texttt{-DwarningAsError=true}, $0$ \texttt{sorry}) and an AST-audited
+pure-stdlib zero-float verifier (\texttt{ZERO\_FLOAT\_AST\_CLEAN}, $26/26$ red-team mutations caught,
+$6/6$ passing \texttt{pytest}).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+The Lov\'asz number $\vartheta(G)$~\cite{Lovasz1979} and its complementary counterpart $\thbar$—known
+equivalently as the strict vector chromatic number $\chi'_v(G)$~\cite{KargerMotwaniSudan1998}—occupy a
+central intersection of extremal combinatorics, semidefinite programming (SDP), zero-error information
+theory, and quantum foundations~\cite{Knuth1994,CabelloSeveriniWinter2014}. For every finite simple
+graph $G = (V, E)$, the sandwich theorem enforces
+\begin{equation}
+  \omega(G) \;\le\; \thbar \;\le\; \chi_q(G) \;\le\; \chi_f(G) \;\le\; \chi(G),
+  \label{eq:sandwich}
+\end{equation}
+where $\omega(G)$ is the clique number, $\chi_q(G)$ the quantum chromatic number, $\chi_f(G)$ the
+fractional chromatic number, and $\chi(G)$ the ordinary chromatic number. For a triangle-free graph $G$
+($\omega(G) \le 2$), the gap between $\omega(G) = 2$ and $\thbar$ directly quantifies both the tightness
+of SDP relaxations for graph coloring~\cite{AlonKahale1998} and the maximal quantum-to-classical
+advantage $\vartheta(\bar{G})/\alpha(\bar{G}) = \frac{1}{2}\thbar$ attainable in the co-triangle-free
+exclusivity graph $\bar{G}$ ($\alpha(\bar{G}) = \omega(G) = 2$) under the Cabello--Severini--Winter
+(CSW) graph-theoretic framework for quantum contextuality~\cite{CabelloSeveriniWinter2014}.
+
+Despite the classical result of Alon~\cite{Alon1994} and Karger--Motwani--Sudan~\cite{KargerMotwaniSudan1998}
+showing that triangle-free graphs can achieve $\thbar = \Omega(n^{1/3})$ (and at most $O(n^{1/3})$ up
+to polylogarithmic factors~\cite{AlonKahale1998}), concrete small constructions crossing the first
+nontrivial integer barrier $\thbar > 3$ are surprisingly scarce. By Chv\'atal's theorem~\cite{Chvatal1974},
+the $11$-vertex Gr\"otzsch graph is the unique smallest triangle-free graph with $\chi(G) = 4$ (forcing
+every triangle-free graph on $n \le 10$ vertices to satisfy $\thbar \le \chi(G) \le 3$), and the
+Gr\"otzsch graph itself still satisfies $\thbar \approx 2.3997 < 3$, so any triangle-free graph with
+$\thbar > 3$ has $n \ge 12$. Among the seven known primitive triangle-free strongly regular graphs
+($C_5$, Petersen, Clebsch, Hoffman--Singleton, Gewirtz, $M_{22}$, Higman--Sims~\cite{BrouwerVanMaldeghem2022}),
+the first three have $\thbar \le 8/3$ while the smallest exceeding $3$ is the $50$-vertex
+Hoffman--Singleton graph $\mathrm{srg}(50,7,0,1)$ ($\thbar = 10/3$). On MathOverflow~\#240116
+(formalized as a pending target in Left-to-Solve, \texttt{lts:mo-240116}), explicit Cayley constructions
+on $\Z_2^{11}$ with weight-$8$ generators use $1{,}024$ vertices per connected component.
+
+This paper resolves the extremal threshold landscape for $\thbar > 3$ (and higher thresholds $> 4, > 5$)
+across six complementary pillars:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Gauss--Dickson quartic rigidity (Theorem~\ref{thm:gd}):} Complete Diophantine
+  classification proving that among all primes $p \equiv 1 \pmod 8$, only $p \in \{17, 41\}$ yield
+  triangle-free quartic-residue graphs $G_p^{(4)} = \Cay(\F_p, H_4)$, with $G_{41}$ crossing $3$ at
+  exact $\thbar = 3.052602$ via a one-line $\Z[t]$ positivity certificate.
+  \item \textbf{Infinite binary Weil--Kloosterman family $U(16^k)$ (Theorem~\ref{thm:unitary}):} A
+  three-line triangle-free proof for the unitary-norm Cayley graphs $U(q^2) = \Cay(\F_{q^2}, H_{q-1})$
+  ($q \equiv 1 \pmod 3$), combined with edge-transitivity and the Lachaud--Wolfmann Kloosterman
+  spectrum~\cite{LachaudWolfmann1990} to derive the exact closed-form rational law
+  $\vartheta(\overline{U(16^k)}) = 2^k(2^k+2)/(2^{k+1}-1) \sim \frac{1}{2}n^{1/4} \to \infty$.
+  \item \textbf{Universal spectral-moment and non-regular primal bounds (Theorem~\ref{thm:moments}):}
+  Cauchy interlacing on $K_{1,\Delta}$ paired with $\Tr(A^3) = 0$ yields $d \ge 5$ and
+  $n > t(t-1)^2$ ($n \ge 16$) for every regular triangle-free graph $G \not\cong K_{d,d}$ with
+  $\thhoff > 3$, together with exact non-regular primal bounds and the sharp Hoffman--Singleton minus
+  Petersen boundary ($n = 40$, $\thhoff = 3$).
+  \item \textbf{Exhaustive circulant minimality and $+0.805$ Hoffman--Lov\'asz gap at $n = 40$
+  (Theorem~\ref{thm:circulant}):} Filter-free LP evaluation of all $23{,}960$ nonempty triangle-free
+  circulants on $5 \le n \le 41$ (containing $1{,}898$ inclusion-maximal sets) proves $n = 40$ ($G_{40}$,
+  $d=11$, $\thhoff = 20/9 < 3 < \thbar = 3.027065$) is the exact circulant minimum for $\thbar > 3$,
+  while $n = 41$ ($G_{41}$) is the exact circulant minimum for $\thhoff > 3$.
+  \item \textbf{Unbounded Hoffman--Lov\'asz separation on vertex-transitive Cayley graphs
+  (Theorem~\ref{thm:unbounded_gap}):} Generalizing the $G_{40}$ separation, the triangle-free Cayley
+  Cartesian product $G_{k,m} = U(16^k) \mathbin{\square} K_{m,m}$ drives $\thhoff \to 2^+$ while
+  $\thbar \ge \vartheta(\overline{U(16^k)}) \to \infty$, proving that Hoffman's bound can stay
+  arbitrarily close to the trivial bipartite floor $2$ even when $\thbar$ is arbitrarily large.
+  \item \textbf{Bilaterally certified $36$-vertex record $G_{36}$ and dual machine verification
+  (Theorem~\ref{thm:g36} and Section~\ref{sec:verification}):} SDP-guided pruning from the Gewirtz graph
+  produces a $36$-vertex, $148$-edge triangle-free graph $G_{36}$ certified bilaterally over $\Q$ by
+  exact zero-float rational $LDL^\top$ factorizations ($\vartheta(\bar{G}_{36}) \in
+  [3{,}006{,}271/1{,}000{,}577,\; 75{,}143/25{,}000) = [3.004537, 3.005720)$), backed by $21$ standalone
+  Lean~4.36.0 theorems ($0$ \texttt{sorry}) and an AST-audited zero-float verifier ($26/26$ red-team
+  mutations caught).
+\end{enumerate}
+
+\section{Preliminaries and Main Analytical Theorems}
+\label{sec:theorems}
+
+For a finite simple graph $G = (V, E)$ on $n = |V|$ vertices with adjacency matrix $A$, the primal and
+dual semidefinite formulations of the complement Lov\'asz number $\thbar$~\cite{Lovasz1979,Knuth1994} are
+\begin{align}
+  \thbar
+  &\;=\; \max\Bigl\{\Tr(J X) \;:\; X \succeq 0,\; \Tr(X) = 1,\; X_{ij} = 0 \;\;\forall\, i \ne j,\; ij \notin E\Bigr\}
+  \label{eq:primal}\\
+  &\;=\; \min\Bigl\{\lambda_{\max}(I + A + Y) \;:\; Y = Y^\top,\; Y_{ii} = 0,\; Y_{ij} = 0 \;\;\forall\, ij \in E\Bigr\},
+  \label{eq:dual}
+\end{align}
+where $J$ is the $n \times n$ all-ones matrix. Crucially, any nonzero symmetric matrix $Q \in \Z^{n\times n}$
+satisfying $Q \succ 0$ (verified in exact rational arithmetic via $LDL^\top$ with $n$ strictly positive
+pivots) and $Q_{ij} = 0$ for all non-edges $i \ne j, ij \notin E$ yields an unconditional, float-free
+lower bound via $X = Q/\Tr(Q)$:
+\begin{equation}
+  \thbar \;\ge\; \frac{\mathrm{Sum}(Q)}{\Tr(Q)}, \qquad \mathrm{Sum}(Q) \equiv \sum_{i,j=1}^n Q_{ij}.
+  \label{eq:rational_cert}
+\end{equation}
+When $G$ is $d$-regular with minimum adjacency eigenvalue $\lambda_{\min} < 0$, taking
+$X = \frac{1}{n}(I + (-\lambda_{\min})^{-1} A)$ gives the Hoffman lower bound
+$\thhoff \equiv 1 - d/\lambda_{\min} \le \thbar$. By Lov\'asz~\cite[Theorem~9]{Lovasz1979}, whenever
+$\operatorname{Aut}(G)$ acts transitively on both vertices and edges, equality holds identically:
+$\thbar = \thhoff = 1 - d/\lambda_{\min}$.
+
+\begin{theorem}[Gauss--Dickson Quartic Rigidity and One-Line {$\Z[t]$} Positivity for $G_{41}$]
+\label{thm:gd}
+Let $p \equiv 1 \pmod 8$ be a prime, uniquely written as $p = a^2 + b^2$ with $a \equiv 1 \pmod 4$ and
+$b$ even, and let $H_4 = \{x^4 : x \in \F_p^\times\} \le \F_p^\times$ be the quartic-residue subgroup
+(which contains $-1$ since $8 \mid (p-1)$). Consider the $(p-1)/4$-regular Cayley graph
+$G_p^{(4)} = \Cay(\F_p, H_4)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item \textbf{Exact Diophantine classification:} $G_p^{(4)}$ is triangle-free if and only if
+  $(a - 3)^2 + b^2 = 20$, which holds for \emph{exactly two primes}: $p = 17$ ($a = 1, b = \pm 4$,
+  $d = 4$) and $p = 41$ ($a = 5, b = \pm 4$, $d = 10$).
+  \item \textbf{Exact Gauss-period spectra and edge-transitive Lov\'asz values:} Both $G_{17}^{(4)}$
+  and $G_{41}^{(4)}$ are vertex- and edge-transitive under $\F_p \rtimes H_4$, so $\thbar = 1 -
+  d/\lambda_{\min}$ exactly. Their $5$-class equitable quotient matrices (partitioned by $\{0\}$ and the
+  four cosets of $H_4$) have exact minimal polynomials
+  \begin{align}
+    p_{17}(x) &= (x - 4)\bigl(x^4 + x^3 - 6x^2 - x + 1\bigr),
+    & \vartheta(\bar{G}_{17}^{(4)}) &= 2.376602925635643\ldots < 3, \label{eq:p17}\\
+    p_{41}(x) &= (x - 10)\bigl(x^4 + x^3 - 15x^2 + 18x - 4\bigr),
+    & \vartheta(\bar{G}_{41}^{(4)}) &= 3.052601720451482\ldots > 3. \label{eq:p41}
+  \end{align}
+  \item \textbf{One-line $\Z[t]$ positivity wall and closed-form rational certificate:} Writing
+  $f_{41}(x) = x^4 + x^3 - 15x^2 + 18x - 4$, we have the exact integer identities
+  \begin{align}
+    f_{41}(-5 - t) &= t^4 + 19t^3 + 120t^2 + 257t + 31 > 0 \qquad (\forall\, t \ge 0), \label{eq:f41_5}\\
+    10^4 q^4 f_{41}\!\left(-\frac{49q + s}{10q}\right) &= s^4 + 186 q s^3 + 11436 q^2 s^2 + 233566 q^3 s + 64811 q^4 > 0
+    \label{eq:f41_49}
+  \end{align}
+  for all $q > 0$ and $s \ge 0$.
+  Hence $\lambda_{\min}(G_{41}^{(4)}) > -49/10$, so $Q_{41} = 49 I_{41} + 10 A_{41} \succ 0$ certifies
+  $\vartheta(\bar{G}_{41}^{(4)}) \ge 149/49 = 3.040816\ldots > 3$ without floating-point arithmetic.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For part~(a), since $G_p^{(4)}$ is vertex- and edge-transitive, it contains a triangle if and only if
+some $x \in H_4$ satisfies $1 + x \in H_4$, whose count is the classical Gauss--Dickson cyclotomic
+number $(0,0)_4$~\cite{BerndtEvansWilliams1998}. For $p \equiv 1 \pmod 8$ ($f = (p-1)/4$ even),
+$16(0,0)_4 = p - 11 - 6a$ where $p = a^2 + b^2$ with $a \equiv 1 \pmod 4$. Substituting $p = a^2 + b^2$
+yields $16(0,0)_4 = 0 \iff (a - 3)^2 + b^2 = 20$. Since $b$ is even and $b^2 \le 20$, $b \in \{0,\pm 2,\pm 4\}$;
+only $b = \pm 4$ gives $(a - 3)^2 = 4$, i.e., $a \in \{1, 5\}$, both satisfying $a \equiv 1 \pmod 4$,
+yielding $p = 1^2 + 4^2 = 17$ and $p = 5^2 + 4^2 = 41$ (mechanized universally in Lean \texttt{T1}).
+For part~(b), the affine group $\F_p \rtimes H_4$ acts transitively on vertices and directed edges
+($(0, s) \mapsto (0, 1)$ via $x \mapsto s^{-1} x$), so Lov\'asz~\cite[Theorem~9]{Lovasz1979} gives
+$\thbar = 1 - d/\lambda_{\min}$. The four nontrivial eigenvalues are the quartic Gaussian periods
+$\eta_c = \sum_{s \in H_4} e^{2\pi i g^c s / p}$, which are eigenvalues of the $5 \times 5$ equitable
+quotient matrix $M_5$ on $\{0\} \cup \{g^c H_4\}_{c=0}^3$; for $p=41$ ($g = 6$),
+\begin{equation}
+  M_5 \;=\;
+  \begin{pmatrix}
+    0 & 10 & 0 & 0 & 0 \\
+    1 & 0 & 4 & 3 & 2 \\
+    0 & 4 & 2 & 2 & 2 \\
+    0 & 3 & 2 & 3 & 2 \\
+    0 & 2 & 2 & 2 & 4
+  \end{pmatrix},
+  \qquad \det(xI - M_5) = (x - 10)\bigl(x^4 + x^3 - 15x^2 + 18x - 4\bigr),
+\end{equation}
+whose $(1,1)$ entry equals $(0,0)_4 = 0$ (verified by kernel-\texttt{decide} in Lean \texttt{T16},
+\texttt{T17}). Part~(c) follows by direct polynomial expansion (Lean \texttt{T2}--\texttt{T4}): all
+coefficients in~\eqref{eq:f41_5}--\eqref{eq:f41_49} are strictly positive, forbidding any real root
+$\lambda \le -49/10$. Thus $49 I_{41} + 10 A_{41} \succ 0$, and~\eqref{eq:rational_cert} yields
+$\mathrm{Sum}(Q_{41})/\Tr(Q_{41}) = (41 \cdot 49 + 41 \cdot 100)/(41 \cdot 49) = 149/49 > 3$.
+\end{proof}
+
+\begin{theorem}[Infinite Unitary-Norm Family $U(q^2)$ and Exact Binary Lachaud--Wolfmann Law]
+\label{thm:unitary}
+Let $q$ be any prime power with $q \equiv 1 \pmod 3$, and let $H_{q-1} = \{x \in \F_{q^2}^\times :
+x^{q+1} = 1\}$ be the norm-$1$ subgroup of order $q + 1$ in $\F_{q^2}^\times$. Define the
+$(q+1)$-regular Cayley graph $U(q^2) \equiv \Cay(\F_{q^2}, H_{q-1})$ on $n = q^2$ vertices.
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item \textbf{Three-line triangle-free proof:} For every $q \equiv 1 \pmod 3$, $U(q^2)$ is symmetric
+  ($-1 \in H_{q-1}$) and unconditionally triangle-free.
+  \item \textbf{Exact edge-transitive Weil--Kloosterman law:} Under $\F_{q^2} \rtimes H_{q-1}$,
+  $U(q^2)$ is vertex- and edge-transitive, so $\vartheta(\overline{U(q^2)}) = 1 - (q+1)/\lambda_{\min}$
+  identically. Its nontrivial eigenvalues are shifted Kloosterman sums over $\F_q$ bounded by
+  $|\lambda_j| \le 2\sqrt{q}$ (Weil), yielding unconditionally
+  \begin{equation}
+    \vartheta\!\left(\overline{U(q^2)}\right) \;\ge\; 1 + \frac{q + 1}{2\sqrt{q}}
+    \;=\; \frac{1}{2}\,n^{1/4} + 1 + \frac{1}{2}\,n^{-1/4} \;\longrightarrow\; \infty,
+    \label{eq:weil_lb}
+  \end{equation}
+  which exceeds $3$ for all $q \ge 15$ (Lean \texttt{T10}) and exceeds $3$ already at $q = 13$ ($n = 169$).
+  \item \textbf{Exact closed-form rational law for the binary tower $U(16^k)$:} For every integer
+  $k \ge 1$ ($q = 4^k = 2^{2k} \equiv 1 \pmod 3$, $n = 16^k$, $d = 4^k + 1$), the Lachaud--Wolfmann
+  binary Kloosterman range theorem fixes the extreme nontrivial eigenvalues \emph{exactly} at
+  $\lambda_{\min}(U(16^k)) = -(2^{k+1} - 1)$ and $\lambda_2(U(16^k)) = 2^{k+1} - 3$, giving the exact
+  rational closed form
+  \begin{equation}
+    \vartheta\!\left(\overline{U(16^k)}\right) \;=\; \frac{2^k(2^k + 2)}{2^{k+1} - 1}
+    \;=\; \frac{8}{3},\; \frac{24}{7},\; \frac{16}{3},\; \frac{288}{31},\; \dots \qquad (k = 1, 2, 3, 4, \dots),
+    \label{eq:binary_exact}
+  \end{equation}
+  with $\vartheta(U(16^k)) = 8^k(2^{k+1}-1)/(2^k + 2)$, strictly exceeding $3$ for all $k \ge 2$ and
+  strictly exceeding $5$ for all $k \ge 3$ (Lean \texttt{T7}--\texttt{T9}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For part~(a), if $q$ is even then $-1 = 1 \in H_{q-1}$; if $q$ is odd then $q + 1$ is even so
+$(-1)^{q+1} = 1$, hence $-1 \in H_{q-1}$ and $U(q^2)$ is undirected. Suppose $\{0, 1, y\}$ is a
+triangle, i.e., $y = 1 + x \in H_{q-1}$ with $x \in H_{q-1}$. Writing $\bar{x} = x^q$ (Frobenius
+involution on $\F_{q^2}/\F_q$), we have $x \bar{x} = 1$ and $1 = y \bar{y} = (1 + x)(1 + \bar{x}) =
+1 + x + \bar{x} + x\bar{x} = 2 + x + \bar{x}$, hence $x + \bar{x} = -1$. Multiplying by $x$ yields
+$x^2 + x + 1 = 0$ (Lean \texttt{T6}), so $x^3 = 1$ with $x \ne 1$ (since $q \equiv 1 \pmod 3$ rules out
+characteristic $3$, where $x = 1$ would give $1 + 1 = -1$). Thus $3$ divides the order $|H_{q-1}| = q + 1$,
+contradicting $q + 1 \equiv 2 \pmod 3$ (Lean \texttt{T5}).
+
+For part~(b), $\F_{q^2} \rtimes H_{q-1}$ acts transitively on vertices and edges, so
+$\vartheta(\overline{U(q^2)}) = 1 - (q+1)/\lambda_{\min}$ exactly. For any nontrivial additive
+character $\psi_a(z) = \psi(\Tr_{\F_{q^2}/\F_p}(az))$ ($a \in \F_{q^2}^\times$), the eigenvalue
+$\lambda(a) = \sum_{x \in H_{q-1}} \psi_a(x)$ depends only on the norm $u = a^{q+1} \in \F_q^\times$.
+By the classic Katz--Lachaud--Wolfmann identity~\cite{LachaudWolfmann1990}, for odd $q$ we have
+$\lambda(a) = -K_q(u)$ (up to standard Kloosterman sign conventions, where $K_q(c) =
+\sum_{t \in \F_q^\times} \chi(t + c/t)$ is the Kloosterman sum over $\F_q$), while in characteristic~$2$
+($q = 2^{2k}$) the map $x \mapsto x + x^{-1}$ gives $\lambda(a) = -K_q(\sqrt{u})$ directly (without an
+additive offset; note that Lachaud--Wolfmann's $K_{\mathrm{LW}}(c) = 1 + K_q(c)$ includes the zero term).
+Weil's bound $|K_q(c)| \le 2\sqrt{q}$ therefore yields $|\lambda(a)| \le 2\sqrt{q}$ for every prime power
+$q \equiv 1 \pmod 3$, giving~\eqref{eq:weil_lb}.
+For part~(c), when $q = 2^{2k}$ ($k \ge 1$), Lachaud and Wolfmann~\cite[Theorem~3.4]{LachaudWolfmann1990}
+showed via the elliptic curve family $E_c : y^2 + y = x + c/x$ over $\F_q$—which has exact point count
+$\#E_c(\F_q) = q + 1 + K_q(c) \equiv 0 \pmod 4$ and odd Frobenius trace
+$t(E_c) = q + 1 - \#E_c(\F_q) = -K_q(c) = \lambda(a) \equiv 1 \pmod 4$—that as $c$ ranges over
+$\F_{2^{2k}}^\times$, the eigenvalue $\lambda(a) = -K_{2^{2k}}(c)$ assumes \emph{every} integer congruent
+to $1 \pmod 4$ in the Hasse--Weil interval $[-2\sqrt{q} + 1,\; 2\sqrt{q} - 3]$. Consequently, $\lambda(a)$
+attains both endpoints $\lambda_{\min} = -(2^{k+1} - 1)$ and $\lambda_2 = 2^{k+1} - 3$ identically
+(verified directly in exact $\F_2[x]$ arithmetic for $k = 1, 2$ and coset DFT for $k = 3$ in
+Table~\ref{tab:unitary}), and substitution into $1 - (4^k + 1)/\lambda_{\min}$
+yields~\eqref{eq:binary_exact} (Lean \texttt{T7}).
+\end{proof}
+
+\begin{theorem}[Universal Triangle-Free Spectral-Moment Barriers and Non-Regular Primal Bounds]
+\label{thm:moments}
+Let $G = (V, E)$ be any finite triangle-free graph on $n \ge 2$ vertices with adjacency matrix $A$,
+maximum degree $\Delta \ge 1$, average degree $d_{\mathrm{avg}} = 2|E|/n$, and minimum eigenvalue
+$\lambda_{\min} < 0$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item \textbf{Cauchy-star barrier:} Every vertex $v$ of degree $\Delta$ together with its independent
+  neighborhood $N(v)$ induces the star $K_{1,\Delta}$, so by Cauchy eigenvalue interlacing
+  $\lambda_{\min}(A) \le -\sqrt{\Delta}$.
+  \item \textbf{Non-regular primal bounds:} Without requiring regularity,
+  \begin{equation}
+    \thbar \;\ge\; 1 + \frac{d_{\mathrm{avg}}}{-\lambda_{\min}(A)}, \qquad
+    \text{and if } \delta(G) \ge 1:\quad
+    \thbar \;\ge\; 1 + \frac{1}{-\mu_{\min}(D^{-1/2} A D^{-1/2})},
+    \label{eq:nonreg_lb}
+  \end{equation}
+  where $D = \operatorname{diag}(\deg(v))$.
+  \item \textbf{Regular cubic-moment theorem:} If $G$ is $d$-regular with $G \not\cong K_{d,d}$ and
+  $m \equiv -\lambda_{\min} > 0$, then $\Tr(A^3) = 0$ implies $d^2 < m(n - d)$ strictly, so
+  $t \equiv \thhoff = 1 + d/m$ obeys
+  \begin{equation}
+    t \;\le\; \min\!\left(1 + \sqrt{d},\; \frac{n}{d}\right)
+    \qquad \Longrightarrow \qquad n \;>\; d\, t \;\ge\; t(t - 1)^2.
+    \label{eq:cubic_moment}
+  \end{equation}
+  (For $G \cong K_{d,d}$, equality $d^2 = m(n-d)$ and $t = n/d = 2$ holds.) In particular, every
+  $d$-regular triangle-free graph with $\thhoff > 3$ must satisfy $d \ge 5$ and $n \ge 16$ (Lean
+  \texttt{T11}, \texttt{T12}).
+  \item \textbf{Induced-subgraph edge identity:} Deleting any induced $k$-vertex subgraph $D$ with
+  $e_D$ internal edges from a $d$-regular graph leaves $(n - k) d_{\mathrm{avg}} = nd - 2dk + 2e_D$;
+  deleting a Petersen subgraph ($k = 10, e_D = 15$) from Hoffman--Singleton ($n = 50, d = 7, \lambda_{\min}=-3$)
+  reaches the sharp boundary $n = 40, d_{\mathrm{avg}} = 6, \thhoff = 3$ (Lean \texttt{T13}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(a) is immediate: since $G$ is triangle-free, $N(v)$ is independent, so $G[\{v\} \cup N(v)] \cong
+K_{1,\Delta}$, whose adjacency spectrum is $\{+\sqrt{\Delta}, 0^{\Delta-1}, -\sqrt{\Delta}\}$; Cauchy
+interlacing gives $\lambda_{\min}(A) \le -\sqrt{\Delta}$. For part~(b), the matrices
+$X_1 = \frac{1}{n}(I + (-\lambda_{\min})^{-1} A)$ and $X_2 = \frac{1}{2|E|}(D + (-\mu_{\min})^{-1} A)$
+are both PSD, have unit trace, vanish identically on all non-edges of $G$, and satisfy
+$\Tr(J X_1) = 1 + d_{\mathrm{avg}}/(-\lambda_{\min})$ and $\Tr(J X_2) = 1 + (-\mu_{\min})^{-1}$, proving~\eqref{eq:nonreg_lb}
+directly from~\eqref{eq:primal}. For part~(c), let $d = \lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n = -m$.
+Since $G$ is triangle-free, $0 = \Tr(A^3) = d^3 + \sum_{i=2}^n \lambda_i^3$, hence
+$d^3 \le \sum_{\lambda_i < 0} |\lambda_i|^3 \le m \sum_{\lambda_i < 0} \lambda_i^2 < m \sum_{i=2}^n
+\lambda_i^2 = m\, d(n - d)$, where the strict inequality holds whenever $\lambda_2 > 0$. By Smith's
+spectral theorem, a nonempty $d$-regular triangle-free graph satisfies $\lambda_2 \le 0$ if and only if
+every connected component is complete bipartite and there is only one such component, i.e.,
+$G \cong K_{d,d}$ (multiple $K_{d,d}$ components already have $\lambda_2 = d > 0$, and every connected
+bipartite $d$-regular graph other than $K_{d,d}$ has diameter $\ge 3$ and hence $\lambda_2 > 0$). Thus
+whenever $G \not\cong K_{d,d}$ (and in particular whenever $t > 2$), $\lambda_2 > 0$ strictly, giving
+$d < m(n/d - 1)$ and $t = 1 + d/m < n/d$. Combining with
+$t \le 1 + \sqrt{d}$ from part~(a) yields $d \ge (t - 1)^2$ and $n > d t \ge t(t-1)^2$; when $t > 3$,
+$d > 2m$ and $m^2 \ge d$ force $d \ge 5$ and $n > 3d \ge 15$, i.e., $n \ge 16$ (Lean \texttt{T11},
+\texttt{T12}). Part~(d) follows from counting edges incident to $D$: $dk - e_D$ edges are removed,
+so $2|E(G \setminus D)| = nd - 2(dk - e_D)$ (Lean \texttt{T13}).
+\end{proof}
+
+\section{Exhaustive Circulant Minimality and Strict Hoffman--\texorpdfstring{Lov\'asz}{Lovasz} Separation at \texorpdfstring{$n=40$}{n=40}}
+\label{sec:circulants}
+
+For any circulant graph $G = \Cay(\Z_n, S)$ ($0 \notin S$, $S = -S$), the discrete Fourier transform
+simultaneously diagonalizes every circulant matrix. By convex symmetry of~\eqref{eq:dual}, the optimal
+dual matrix $Y^*$ can be chosen circulant, reducing the SDP~\eqref{eq:dual} to an exact linear program
+in $1 + |\{r \in \{1,\dots,\lfloor n/2\rfloor\} : r \notin S\}|$ real variables over the $\lfloor n/2
+\rfloor + 1$ Fourier frequencies $j = 0, 1, \dots, \lfloor n/2 \rfloor$:
+\begin{equation}
+  \thbar \;=\; \min_{t, a_r} t \quad \text{s.t.}\quad
+  1 + \sum_{s \in S} \cos\!\left(\frac{2\pi j s}{n}\right)
+  + \sum_{r \notin S \cup \{0\}} a_r \cos\!\left(\frac{2\pi j r}{n}\right) \;\le\; t
+  \quad (0 \le j \le \lfloor n/2 \rfloor).
+  \label{eq:circ_lp}
+\end{equation}
+Because adding edges never decreases $\thbar$, maximizing $\thbar$ over all triangle-free circulants on
+$n$ vertices is achieved on the \emph{inclusion-maximal} symmetric sum-free sets
+$S \subset \Z_n \setminus \{0\}$. To guard against any pruning error and verify monotonicity across all
+proper subsets, we enumerate \emph{every} nonempty triangle-free symmetric connection set
+$S \subset \Z_n \setminus \{0\}$ for $5 \le n \le 41$ ($23{,}960$ nonempty graphs in total, containing
+$1{,}898$ inclusion-maximal sets; for $5 \le n \le 39$, $16{,}219$ nonempty and $1{,}405$
+inclusion-maximal) and solve~\eqref{eq:circ_lp} on every single graph with zero pre-filtering via HiGHS
+(\path{scripts/sweep_circulants_and_unitary.py}).
+
+\begin{theorem}[Exhaustive Circulant Minimality and $+0.805$ Hoffman--Lov\'asz Separation at $n = 40$]
+\label{thm:circulant}
+Across all finite triangle-free circulant graphs $\Cay(\Z_n, S)$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item For every $5 \le n \le 39$ (all $16{,}219$ nonempty triangle-free circulants, including all
+  $1{,}405$ inclusion-maximal sets), $\thbar \le 2.969483 < 3$ (maximum attained at $n = 38, d = 10$).
+  \item The exact minimum vertex count for a triangle-free circulant with $\thbar > 3$ is
+  \textbf{$n = 40$}, attained (up to $\Z_{40}^\times$-isomorphism; $2$ inclusion-maximal sets among
+  $4{,}522$ nonempty / $264$ inclusion-maximal triangle-free circulants at $n = 40$) by the
+  $11$-regular circulant $G_{40} = \Cay(\Z_{40}, S_{40})$ with
+  \begin{equation}
+    S_{40} \;=\; \{1, 5, 7, 9, 17, 20, 23, 31, 33, 35, 39\}.
+  \end{equation}
+  Its exact complement Lov\'asz number is $\vartheta(\bar{G}_{40}) = 3.0270645911 > 3$, certified
+  without floats by the $4$-weight integer circulant matrix $Q_{40} \succ 0$ (first row: $2502$ at
+  $k=0$, $344$ on the $8$ coprime generators, $516$ on $\{5,35\}$, and $1284$ at $k=20$, yielding
+  $\mathrm{Sum}/\Tr = 7570/2502 = 3785/1251 = 3.025580 > 3$, $40/40$ positive rational $LDL^\top$ pivots).
+  Yet at frequency $j = 20$ the alternating eigenvector $v_k = (-1)^k$ satisfies $A_{40} v = -9v$
+  (ten odd generators minus the single even involution $20$), fixing
+  \begin{equation}
+    \vartheta_{\mathrm{Hoff}}(\bar{G}_{40}) \;=\; 1 + \frac{11}{9} \;=\; \frac{20}{9} \;=\; 2.222222\ldots \;<\; 3 \;<\; \frac{3785}{1251} \;\le\; \vartheta(\bar{G}_{40}),
+  \end{equation}
+  a strict Hoffman--Lov\'asz separation of $+0.804842$ ($+36.2\%$).
+  \item The exact minimum vertex count for a triangle-free circulant with $\thhoff > 3$ is
+  \textbf{$n = 41$}, attained by the Gauss--Dickson quartic-residue graph $G_{41}^{(4)}$ ($\thhoff =
+  \thbar = 3.052602$, while $\max_{n \le 40} \thhoff = 2.800460$ at $n = 35$).
+\end{enumerate}
+\end{theorem}
+
+The $+0.805$ separation at $G_{40}$ arises because the non-edge-transitive connection set $S_{40}$ mixes
+a strongly bipartite-aligned orbit (the odd generators) with an even involution ($20$), dragging down the
+alternating eigenvalue $\lambda_{\min} = -9$ without collapsing the full SDP. Combining the binary
+Weil--Kloosterman tower $U(16^k)$ with complete bipartite Cartesian factors demonstrates that this
+Hoffman--Lov\'asz separation is in fact \emph{unbounded} on vertex-transitive triangle-free Cayley graphs:
+
+\begin{theorem}[Unbounded Hoffman--Lov\'asz Separation on Vertex-Transitive Triangle-Free Cayley Graphs]
+\label{thm:unbounded_gap}
+For every $k \ge 2$ and $m \ge 1$, let $G_{k,m} \equiv U(16^k) \mathbin{\square} K_{m,m}$ be the
+Cartesian product of $U(16^k)$ with the complete bipartite graph $K_{m,m} = \Cay(\Z_{2m}, \{1,3,\dots,2m-1\})$.
+Then $G_{k,m}$ is a vertex-transitive, triangle-free, $(4^k + 1 + m)$-regular Cayley graph on
+$2m \cdot 16^k$ vertices satisfying
+\begin{equation}
+  \vartheta_{\mathrm{Hoff}}\!\left(\overline{G_{k,m}}\right)
+  \;=\; 2 + \frac{4^k + 2 - 2^{k+1}}{m + 2^{k+1} - 1},
+  \qquad\text{while}\qquad
+  \vartheta\!\left(\overline{G_{k,m}}\right)
+  \;\ge\; \frac{2^k(2^k + 2)}{2^{k+1} - 1} \;>\; 2^{k-1}.
+  \label{eq:unbounded_gap}
+\end{equation}
+In particular, for every $\varepsilon > 0$ and every $M > 0$, choosing $k \ge 2$ with $2^{k-1} \ge M$
+and $m \ge \lceil \varepsilon^{-1}\rceil (4^k + 2)$ gives simultaneously
+$\vartheta_{\mathrm{Hoff}}(\overline{G_{k,m}}) < 2 + \varepsilon$ and
+$\vartheta(\overline{G_{k,m}}) > M$ (formalized universally in Lean~\texttt{T21}).
+\end{theorem}
+\begin{proof}
+The Cartesian product of two triangle-free Cayley graphs on finite abelian groups is a vertex-transitive
+triangle-free Cayley graph on the direct product group $\F_{16^k} \times \Z_{2m}$ (every triangle in a
+Cartesian product must lie inside a single fiber, and both factors are triangle-free). Since the adjacency
+spectrum of $G \mathbin{\square} H$ is the Minkowski sum $\operatorname{spec}(G) + \operatorname{spec}(H)$,
+and $\lambda_{\min}(U(16^k)) = -(2^{k+1} - 1)$ (Theorem~\ref{thm:unitary}(c)) while
+$\lambda_{\min}(K_{m,m}) = -m$, we have exact degree $d = 4^k + 1 + m$ and exact minimum eigenvalue
+$\lambda_{\min}(G_{k,m}) = -(m + 2^{k+1} - 1)$, giving
+$\vartheta_{\mathrm{Hoff}}(\overline{G_{k,m}}) = 1 + (4^k + 1 + m)/(m + 2^{k+1} - 1) =
+2 + (4^k + 2 - 2^{k+1})/(m + 2^{k+1} - 1)$. Conversely, each fiber $U(16^k) \times \{v\}$ is an induced
+subgraph of $G_{k,m}$; extending an optimal primal SDP matrix $X^*$ of $U(16^k)$ by zeros off that fiber
+yields a valid primal matrix for $G_{k,m}$, so
+$\vartheta(\overline{G_{k,m}}) \ge \vartheta(\overline{U(16^k)}) = 2^k(2^k+2)/(2^{k+1}-1) > 2^{k-1}$.
+The quantitative threshold inequalities follow directly by integer algebra (Lean~\texttt{T21}).
+\end{proof}
+
+Table~\ref{tab:circulants} and Figure~\ref{fig:fig1} summarize the exhaustive circulant landscape,
+highlighting the dramatic separation between $\thhoff$ and $\thbar$ at $G_{40}$ contrasted against
+exact edge-transitive collapse ($\thhoff = \thbar$) on $G_{17}^{(4)}, G_{41}^{(4)}$, and $U(q^2)$.
+
+\begin{table}[t]
+\centering
+\caption{Selected rows from the exhaustive, filter-free enumeration of all $23{,}960$ nonempty
+triangle-free circulants on $5 \le n \le 41$ (containing $1{,}898$ inclusion-maximal sets; full $37$-row
+table archived in \texttt{results/lovasz\_tf\_master.json}). Zero circulants cross $3$ for $n \le 39$;
+$n = 40$ ($G_{40}$) is the first $\thbar > 3$ crossing (despite $\thhoff = 20/9$); $n = 41$
+($G_{41}^{(4)}$) is the first $\thhoff > 3$ crossing.}
+\label{tab:circulants}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$n$ & \# All / Max.\ Circulants & $\#(\thbar > 3)$ & $\max \thbar$ & Best $d$ & $\thhoff$ of $\vartheta$-champ & $\max \thhoff$ (all $S$) \\
+\midrule
+$5$  & $2 / 2$         & $0$ & $2.236068$ & $2$  & $2.236068$ & $2.236068$ \\
+$13$ & $15 / 9$        & $0$ & $2.508811$ & $4$  & $2.508811$ & $2.508811$ \\
+$17$ & $36 / 8$        & $0$ & $2.487530$ & $6$  & $2.231616$ & $2.376603$ ($G_{17}^{(4)}$) \\
+$20$ & $105 / 19$      & $0$ & $2.750000$ & $6$  & $2.500000$ & $2.500000$ \\
+$29$ & $378 / 49$      & $0$ & $2.890460$ & $8$  & $2.666487$ & $2.666487$ \\
+$35$ & $1{,}170 / 90$  & $0$ & $2.863929$ & $8$  & $2.707954$ & $2.800460$ \\
+$36$ & $1{,}644 / 105$ & $0$ & $2.938492$ & $8$  & $2.512042$ & $2.633649$ \\
+$38$ & $3{,}237 / 181$ & $0$ & $2.969483$ & $10$ & $2.522537$ & $2.739152$ \\
+$39$ & $1{,}707 / 117$ & $0$ & $2.948272$ & $10$ & $2.488994$ & $2.748621$ \\
+\midrule
+$\mathbf{40}$ & $\mathbf{4{,}522 / 264}$ & $\mathbf{2}$ & $\mathbf{3.027065}$ & $\mathbf{11}$ & $\mathbf{2.222222}\ (20/9)$ & $2.708204$ \\
+$\mathbf{41}$ & $\mathbf{3{,}219 / 229}$ & $\mathbf{4}$ & $\mathbf{3.052602}$ & $\mathbf{10}$ & $\mathbf{3.052602}$ & $\mathbf{3.052602}$ ($G_{41}^{(4)}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig1_circulant_phase_transition.pdf}
+  \caption{Exhaustive triangle-free circulant landscape ($5 \le n \le 41$, all $23{,}960$ nonempty
+  graphs, including all $1{,}898$ inclusion-maximal sets). (a)~Zero circulants exceed $3$ for $n \le 39$;
+  $G_{40}$ ($3.027$) is the exact minimum for $\thbar > 3$ and $G_{41}^{(4)}$ ($3.053$) is the exact
+  minimum for $\thhoff > 3$. (b)~Exact edge-transitive collapse $\thhoff = \thbar$ on cyclotomic graphs
+  vs.\ the $+0.805$ separation at $G_{40}$.}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig2_gauss_dickson_and_g41.pdf}
+  \caption{Gauss--Dickson quartic rigidity and $G_{41}$ spectral wall. (a)~The Diophantine circle
+  $(a-3)^2 + b^2 = 20$ intersects the admissible lattice ($a \equiv 1 \pmod 4$, $b$ even) exclusively at
+  $(1,\pm 4)$ ($p=17$) and $(5,\pm 4)$ ($p=41$). (b)~The Gauss-period quartic $f_{41}(x)$ remains
+  strictly positive for all $x \le -49/10$ ($f_{41}(-4.9) = +6.4811$, $f_{41}(-5) = +31$).}
+  \label{fig:fig2}
+\end{figure}
+
+\section{The Infinite Unitary-Norm Family \texorpdfstring{$U(q^2)$}{U(q2)} and Higher Thresholds}
+\label{sec:unitary}
+
+Table~\ref{tab:unitary} and Figure~\ref{fig:fig3} confirm Theorem~\ref{thm:unitary} across both the
+exact binary tower $U(16^k)$ ($k = 1, 2, 3$: $n = 16, 256, 4096$) and the odd prime-power branch
+$q \in \{7, 13, 19, 25, 31, 37\}$. For every tested $U(q^2)$, solving the $(q-1)$-variable coset LP
+verifies exact equality $\thbar = \thhoff$ to machine precision ($\le 1.33 \times 10^{-15}$), matching
+Theorem~\ref{thm:unitary}(b)--(c). Furthermore, our broader prime cyclotomic survey ($p \le 400$,
+$e \in \{3,\dots,12\}$) uncovers compact triangle-free graphs crossing the \emph{next} integer barrier
+$\thbar > 4$: notably the sextic-residue graph $G_{277}^{(6)} = \Cay(\F_{277}, H_6)$ ($n = 277$,
+$d = 46$, $\lambda_{\min} = -13.345217$, exact $\thbar = 4.446928 > 4$) and the decic-residue graph
+$G_{281}^{(10)}$ ($n = 281$, $d = 28$, $\thbar = 4.116400 > 4$), alongside $U(31^2)$ ($n = 961$,
+$\thbar = 4.000044$) and $U(16^3) = U(4096)$ ($\thbar = 16/3 = 5.333333 > 5$).
+
+\begin{table}[t]
+\centering
+\caption{Exact spectra and complement Lov\'asz numbers of the triangle-free unitary-norm family
+$U(q^2) = \Cay(\F_{q^2}, H_{q-1})$ ($q \equiv 1 \pmod 3$, all edge-transitive so $\thbar = 1 -
+(q+1)/\lambda_{\min}$ identically), together with compact prime cyclotomic crossings of $\thbar > 4$.}
+\label{tab:unitary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+Graph & $q$ (or $p, e$) & $n$ & $d$ & $\lambda_{\min}$ & $\lambda_2$ & Exact $\thbar$ & Weil LB~\eqref{eq:weil_lb} \\
+\midrule
+$U(4^2)$ (Clebsch) & $q = 2^2$  & $16$     & $5$  & $-3$ (exact)       & $+1$ (exact)      & $8/3 = 2.666667$   & $2.2500$ \\
+$U(16^2)$          & $q = 2^4$  & $256$    & $17$ & $-7$ (exact)       & $+5$ (exact)      & $24/7 = 3.428571$  & $3.1250$ \\
+$U(64^2)$          & $q = 2^6$  & $4{,}096$ & $65$ & $-15$ (exact)      & $+13$ (exact)     & $16/3 = 5.333333$  & $5.0625$ \\
+$U(256^2)$ (Thm)   & $q = 2^8$  & $65{,}536$& $257$& $-31$ (exact)      & $+29$ (exact)     & $288/31 = 9.290323$& $9.0313$ \\
+\midrule
+$U(7^2)$           & $q = 7$    & $49$     & $8$  & $-4.493959$        & $+2.692021$       & $2.780167$         & $2.5119$ \\
+$U(13^2)$          & $q = 13$   & $169$    & $14$ & $-6.296230$        & $+4.820040$       & $3.223553$         & $2.9415$ \\
+$U(19^2)$          & $q = 19$   & $361$    & $20$ & $-7.609729$        & $+7.508805$       & $3.628215$         & $3.2942$ \\
+$U(25^2)$          & $q = 5^2$  & $625$    & $26$ & $-9.854102$        & $+7.708204$       & $3.638495$         & $3.6000$ \\
+$U(31^2)$          & $q = 31$   & $961$    & $32$ & $-10.666510$       & $+9.371766$       & $4.000044$ ($>4$)  & $3.8737$ \\
+$U(37^2)$          & $q = 37$   & $1{,}369$ & $38$ & $-11.472583$       & $+9.808608$       & $4.312244$ ($>4$)  & $4.1236$ \\
+\midrule
+$G_{277}^{(6)}$    & $p=277,e=6$& $277$    & $46$ & $-13.345217$       & ---               & $4.446928$ ($>4$)  & --- \\
+$G_{281}^{(10)}$   & $p=281,e=10$& $281$   & $28$ & $-8.984727$        & ---               & $4.116400$ ($>4$)  & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig3_unitary_norm_weil_kloosterman.pdf}
+  \caption{Infinite triangle-free unitary-norm family $U(q^2)$ ($q \equiv 1 \pmod 3$). (a)~Exact
+  $\Theta(n^{1/4})$ growth across the binary Lachaud--Wolfmann tower $U(16^k)$ and odd prime powers
+  against the Weil lower bound~\eqref{eq:weil_lb}. (b)~Exact Kloosterman spectral envelope
+  $|\lambda_{\min}| = 2^{k+1}-1$ and $\lambda_2 = 2^{k+1}-3$ saturating Weil's $2^{k+1}$ ceiling.}
+  \label{fig:fig3}
+\end{figure}
+
+\section{A Certified \texorpdfstring{$36$}{36}-Vertex Record \texorpdfstring{$G_{36}$}{G36} and Quantum Contextuality}
+\label{sec:record36}
+
+While circulant symmetry imposes the exact floor $n = 40$ (Theorem~\ref{thm:circulant}), breaking
+regularity permits even smaller triangle-free graphs above $3$. Starting from the $56$-vertex Gewirtz
+graph $\mathrm{srg}(56,10,0,2)$ ($\thbar = 7/2$, constructed explicitly from the $56$ hexads of the
+Steiner system $S(3,6,22)$ inside the extended binary Golay code $G_{24}$ avoiding a fixed point), we
+apply three steps: (i) dense-subgraph deletion down to $n = 41$ preserving maximal internal edge density
+per Theorem~\ref{thm:moments}(d); (ii) iterative SDP-guided pruning deleting the vertex of minimum
+primal weight $\sum_j X^*_{vj}$ followed by maximal triangle-free edge saturation; and (iii) dual-guided
+triangle-free edge-swaps selecting non-edges $(u,v)$ with smallest dual multiplier $Y^*_{uv}$ and
+resolving common neighbors by dropping the weaker primal edge $\min(X^*_{uw}, X^*_{vw})$.
+
+\begin{theorem}[Bilaterally Certified $36$-Vertex Record $G_{36}$ and CSW Quantum Contextuality Witness]
+\label{thm:g36}
+There exists an explicit triangle-free graph $G_{36}$ on $n = 36$ vertices and $m = 148$ edges
+(degrees in $\{7,8,9,10\}$, distribution $7^6 8^{17} 9^{12} 10^1$, $d_{\mathrm{avg}} = 74/9$; adjacency
+bitmasks given verbatim in \texttt{lean/LovaszTriangleFree.lean}) satisfying:
+\begin{enumerate}[label=(\alph*),leftmargin=2.0em]
+  \item \textbf{Bilateral zero-float exact rational SDP certificate:} There exist explicit symmetric
+  integer matrices $Q_{36}, Y_{36} \in \Z^{36 \times 36}$ (\texttt{results/lovasz\_tf\_master.json})—with
+  $Q_{36}$ supported strictly on the diagonal and edges of $G_{36}$ and $Y_{36}$ supported strictly on
+  the $482$ non-edges of $G_{36}$—such that both $Q_{36} \succ 0$ ($36/36$ strictly positive rational
+  $LDL^\top$ pivots, $\min_j D_j > 33.299$) and the dual slack matrix
+  $U_{36} = 300{,}572\,I_{36} - 100{,}000(I_{36} + A_{36}) - Y_{36} \succ 0$ ($36/36$ strictly positive
+  rational $LDL^\top$ pivots, $\min_j D_j > 6.317$) are certified in pure $\Q$ arithmetic, proving the
+  exact bilateral enclosure
+  \begin{equation}
+    3 \;<\; \frac{3{,}006{,}271}{1{,}000{,}577} \;=\; 3.004537381931\ldots
+    \;\le\; \vartheta(\bar{G}_{36})
+    \;<\; \frac{75{,}143}{25{,}000} \;=\; 3.00572.
+  \end{equation}
+  \item \textbf{Record reduction and CSW contextuality:} $G_{36}$ improves by $14$ vertices on the
+  Hoffman--Singleton graph ($n = 50$) and by a factor of $28.4\times$ on the $\Cay(\Z_2^{11}, w=8)$
+  construction ($n = 1{,}024$) of MathOverflow~\#240116. Taking its complement $\bar{G}_{36}$ ($36$
+  vertices, $482$ exclusivity edges, co-triangle-free independence number $\alpha(\bar{G}_{36}) =
+  \omega(G_{36}) = 2$) as a Cabello--Severini--Winter exclusivity graph certifies a quantum-to-classical
+  contextuality advantage $\vartheta(\bar{G}_{36})/\alpha(\bar{G}_{36}) \ge
+  3{,}006{,}271/2{,}001{,}154 = 1.502269 > 3/2$ (Lean \texttt{T14}, \texttt{T19}, \texttt{T20}).
+\end{enumerate}
+\end{theorem}
+
+By contrast, attempting the same deletion and multi-start dual-guided simulated annealing at $n = 35$
+(testing all $36$ single-vertex deletions from $G_{36}$ followed by $140$ edge-swap steps) peaked at
+$\thbar \in [2.989393, 2.991162]$ ($m = 151$), just $0.0088$ short of $3$. Note also that deleting a
+single vertex from $G_{41}^{(4)}$ ($n = 40$, $m = 195$) already preserves $\thbar > 3$ via the
+closed-form rational matrix $Q_{41-v} = 4872 I_{40} + 1000 A_{41-v} \succ 0$ ($\mathrm{Sum}/\Tr =
+2437/812 = 3.001232 > 3$). Figure~\ref{fig:fig4} displays the full vertex-count descent from $1{,}024$
+to $36$ alongside the exact positive $LDL^\top$ pivot profile of $Q_{36}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../figures/fig4_record_n36_and_vertex_ladder.pdf}
+  \caption{Bilaterally certified $36$-vertex record $G_{36}$. (a)~Vertex-count ladder of triangle-free graphs
+  exceeding $\thbar > 3$, descending from $1{,}024$ (MathOverflow~\#240116) and $50$ (Hoffman--Singleton)
+  to $41$ ($G_{41}^{(4)}$), $40$ ($G_{40}$), and $36$ ($G_{36}$). (b)~All $36/36$ exact rational
+  $LDL^\top$ pivots $D_j$ of $Q_{36}$ ($\min D_j = 33.30 > 0$) and normalized primal vertex weights,
+  certifying $\vartheta(\bar{G}_{36}) \in [3{,}006{,}271/1{,}000{,}577,\; 75{,}143/25{,}000)$.}
+  \label{fig:fig4}
+\end{figure}
+
+\section{Dual Machine Verification: Standalone Lean~4.36.0 and Zero-Float \texorpdfstring{$\Q$}{Q} Audit}
+\label{sec:verification}
+
+\subsection{Standalone Lean~4.36.0 Formalization (21 Public Theorems, \texorpdfstring{$0$ \texttt{sorry}}{0 sorry})}
+
+All universal Diophantine, polynomial-positivity, polymorphic commutative-ring, binary Kloosterman,
+spectral-moment, unbounded Hoffman--Lov\'asz separation, and kernel-\texttt{decide} graph certificates
+are mechanized in standalone Mathlib-free Lean~4.36.0 (\texttt{lean/LovaszTriangleFree.lean}, compiled
+with \texttt{-DwarningAsError=true}, zero warnings, zero \texttt{sorry}). Following strict scope
+transparency, Table~\ref{tab:lean} partitions the $21$ theorems into Group~I (universal theorems
+\texttt{T1}--\texttt{T14} and \texttt{T21}, where \texttt{T1}--\texttt{T3}, \texttt{T5}--\texttt{T12},
+and \texttt{T21} formalize substantive classification, polynomial positivity, polymorphic commutative-ring
+obstruction with constructive $\F_4$ non-vacuity witness, spectral-moment, and Cartesian-product
+separation proofs, while \texttt{T4}, \texttt{T13}, \texttt{T14} check exact rational/edge identities)
+and Group~II (exhaustive kernel-\texttt{decide} structural and support/ratio certificates
+\texttt{T15}--\texttt{T20}, with \texttt{T15}, \texttt{T16}, \texttt{T18} completely axiom-free).
+Exact $41\times 41$, $40\times 40$, and bilateral $36\times 36$ rational $LDL^\top$ positivity is
+verified by the zero-float Python certificate below rather than inside Lean, and Weil/Lachaud--Wolfmann
+Kloosterman bounds are cited from the algebraic-geometry literature~\cite{LachaudWolfmann1990} and
+explicitly checked in $\F_2[x]$ for $k = 1, 2$ (and via exact coset DFT for $k = 3$).
+
+\begin{table}[t]
+\centering
+\caption{Verbatim \texttt{\#print axioms} audit of all $21$ public theorems in
+\texttt{LovaszTriangleFree.lean} (Mathlib-free Lean~4.36.0, $0$ \texttt{sorryAx},
+{\small\texttt{-DwarningAsError=true}}).}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+ID & Group & Theorem Name & Verbatim \texttt{\#print axioms} \\
+\midrule
+\texttt{T1}  & I (Diophantine) & \texttt{gauss\_dickson\_quartic\_diophantine\_complete} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T2}  & I ($\Z[t]$ wall) & \texttt{g41\_gauss\_period\_strictly\_above\_minus\_five} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T3}  & I ($\Q$ wall)    & \texttt{g41\_gauss\_period\_strictly\_above\_minus\_49\_10} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T4}  & I (Primal ratio) & \texttt{g41\_primal\_certificate\_exceeds\_three} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T5}  & I (Unitary)      & \texttt{unitary\_norm\_triangle\_free\_obstruction} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T6}  & I (Ring $+\F_4$) & \texttt{unitary\_norm\_ring\_identity\_cube\_root} & \texttt{[propext]} \\
+\texttt{T7}  & I (Kloosterman)  & \texttt{binary\_kloosterman\_exact\_theta\_formula} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T8}  & I (Kloosterman)  & \texttt{binary\_kloosterman\_exceeds\_three\_for\_k\_ge\_2} & \texttt{[propext, Quot.sound]} \\
+\texttt{T9}  & I (Kloosterman)  & \texttt{binary\_kloosterman\_exceeds\_five\_and\_asymptotic} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T10} & I (Weil wall)    & \texttt{unitary\_norm\_weil\_threshold\_q\_ge\_15} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T11} & I (Cauchy-star)  & \texttt{cauchy\_star\_degree\_barrier\_ge\_five} & \texttt{[propext, Quot.sound]} \\
+\texttt{T12} & I (Moment)       & \texttt{cubic\_moment\_hoffman\_vertex\_lower\_bound} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T13} & I (Subgraph)     & \texttt{hoffman\_singleton\_subgraphs\_petersen\_boundary} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T14} & I (CSW ratio)    & \texttt{csw\_quantum\_contextuality\_ratio\_exceeds\_three\_halves} & \texttt{[propext, Quot.sound]} \\
+\texttt{T15} & II (\texttt{decide}) & \texttt{cert\_g17\_quartic\_triangle\_free\_and\_4regular} & \texttt{none} (kernel-pure) \\
+\texttt{T16} & II (\texttt{decide}) & \texttt{cert\_g41\_quartic\_triangle\_free\_and\_10regular} & \texttt{none} (kernel-pure) \\
+\texttt{T17} & II (\texttt{decide}) & \texttt{cert\_g41\_quotient\_matrix\_and\_charpoly} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{T18} & II (\texttt{decide}) & \texttt{cert\_g40\_circulant\_triangle\_free\_and\_11regular} & \texttt{none} (kernel-pure) \\
+\texttt{T19} & II (\texttt{decide}) & \texttt{cert\_g36\_record\_triangle\_free\_and\_148\_edges} & \texttt{[propext]} \\
+\texttt{T20} & II (\texttt{decide}) & \texttt{cert\_primal\_support\_and\_trace\_ratios\_gt\_three} & \texttt{[propext]} \\
+\texttt{T21} & I (Unb.\ gap)    & \texttt{unbounded\_hoffman\_lovasz\_separation\_cartesian} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{AST-Audited Pure-Stdlib Zero-Float Certificate (\texorpdfstring{\texttt{ZERO\_FLOAT\_AST\_CLEAN}}{ZERO\_FLOAT\_AST\_CLEAN})}
+
+Our pure-stdlib verifier (\path{scripts/verify_lovasz_tf.py}) executes strictly in Python \texttt{int}
+and \texttt{fractions.Fraction} arithmetic ($0$ float/complex literals, $0$ \texttt{float()} calls, $0$
+banned imports, certified by self-AST inspection), sealing its deterministic JSON output with
+\begin{center}
+  \small\texttt{MASTER\_SHA256 = \seqsplit{0089b6a71a9f862920d9bdd7facb67258aee65a10d5d1d1d99ee00c1e8feaf54}}.
+\end{center}
+Table~\ref{tab:zerofloat} summarizes Suites~A--D, including all four exact rational $LDL^\top$ primal
+certificates ($Q_{41}, Q_{41-v}, Q_{40}, Q_{36}$), the exact rational $LDL^\top$ dual upper-bound
+certificate $U_{36}$ ($75{,}143/25{,}000 = 3.00572$), exact $\F_2[x]$ verification of $U(16)$ and
+$U(256)$, exact circulant counts ($23{,}960$ nonempty / $1{,}898$ maximal), $15$-digit rational
+bisection enclosures of $\vartheta(\bar{G}_{41}^{(4)})$ and $\vartheta(\bar{G}_{17}^{(4)})$, and
+$26/26$ caught adversarial red-team mutations (\texttt{M01}--\texttt{M26}).
+
+\begin{table}[t]
+\centering
+\caption{Zero-float pure-stdlib certificate summary (\texttt{results/zero\_float\_certificate.json},
+\texttt{ZERO\_FLOAT\_AST\_CLEAN}, \texttt{ALL\_PASS=True}, $26/26$ red-team mutations caught).}
+\label{tab:zerofloat}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Suite & Target & Exact Certified Quantities (Pure $\Q$ / $\Z$ / $\F_2[x]$) & Status \\
+\midrule
+A & Gauss--Dickson, $U(16^k)$, Counts & $p \in \{17,41\}$ ($p \le 5000$); $0$ tri in $G_{17}, G_{41}, G_{40}, G_{36}$; $U(16)=8/3$, $U(256)=24/7$; $23{,}960/1{,}898$ circ. & \texttt{PASS} \\
+B & Primal $Q$ \& Dual $U_{36}$ $LDL^\top$ & $100\%$ pos pivots: $149/49$, $2437/812$, $3785/1251$, and bilateral $G_{36} \in [3006271/1000577,\; 75143/25000)$ & \texttt{PASS} \\
+C & Spectral \& Separation & $\vartheta(\bar{G}_{41})=3.052601720451482$, $\vartheta(\bar{G}_{17})=2.376602925635643$, $G_{40}$: $20/9 < 3 < 3785/1251$ & \texttt{PASS} \\
+D & Adversarial Red-Team & $26/26$ genuine primal, dual, and structural mutations (\texttt{M01}--\texttt{M26}) rejected & \texttt{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scope, Open Problems, and Code Availability}
+\label{sec:scope}
+
+We record three explicit boundaries and open problems for future work:
+\begin{enumerate}[leftmargin=1.8em]
+  \item \textbf{Exact general minimum $n_{\min}$ in $[12, 36]$:} While Theorem~\ref{thm:circulant}
+  completely settles circulant minimality ($n = 40$ for $\thbar > 3$; $n = 41$ for $\thhoff > 3$) and
+  Theorem~\ref{thm:g36} sets a certified record at $n = 36$ (with $n_{\min} \ge 12$ via Chv\'atal's
+  uniqueness of the Gr\"otzsch graph~\cite{Chvatal1974}), determining whether any \emph{non-circulant}
+  triangle-free graph on $n \in \{12, \dots, 35\}$ achieves $\thbar > 3$ remains open (our $n = 35$
+  local search reached $2.9912$).
+  \item \textbf{Optimal scaling exponent $1/4$ vs.\ $1/3$:} The unitary-norm family $U(q^2)$ achieves an
+  explicit, elementary $\Theta(n^{1/4})$ law with exact rational values, whereas Alon's~\cite{Alon1994}
+  existential/projective-geometry constructions reach $\Theta(n^{1/3})$; constructing an equally
+  elementary, zero-float-certified $\Theta(n^{1/3})$ family remains an attractive open challenge.
+  \item \textbf{Higher integer thresholds $\thbar > 4, 5$:} Our cyclotomic survey already reaches
+  $\thbar > 4$ at $n = 277$ ($G_{277}^{(6)}$, $\thbar = 4.4469$) and $\thbar > 5$ at $n = 4{,}096$
+  ($U(16^3)$, $\thbar = 16/3$); SDP-guided pruning from $G_{277}^{(6)}$ could push the $\thbar > 4$
+  vertex record well below $200$.
+\end{enumerate}
+
+\section*{Reproducibility and Code Availability}
+
+{\sloppy
+All standalone Lean~4.36.0 proofs (\path{lean/LovaszTriangleFree.lean}, \path{lean/AuditAxioms.lean}),
+the AST-audited zero-float verifier (\path{scripts/verify_lovasz_tf.py}), reproducible generator scripts
+(\path{scripts/sweep_circulants_and_unitary.py}, \path{scripts/build_g36_record.py}), figure generator
+(\path{scripts/plot_figures.py}), BOM-free JSON datasets (\path{results/lovasz_tf_master.json},
+\path{results/zero_float_certificate.json}), and the $6/6$ passing \texttt{pytest} suite
+(\path{tests/test_lovasz_tf.py}) are publicly archived under the MIT License at
+\url{https://github.com/lluiseriksson/lovasz-theta-triangle-free-thresholds} (release \texttt{v1.0.0}).
+\par}
+
+\begin{thebibliography}{99}
+
+\bibitem{Chvatal1974}
+V.~Chv\'atal,
+``The minimality of the Mycielski graph,''
+in \emph{Graphs and Combinatorics}, Lecture Notes in Mathematics, Vol.~406, pp.~243--246, Springer (1974).
+
+\bibitem{Lovasz1979}
+L.~Lov\'asz,
+``On the Shannon capacity of a graph,''
+\emph{IEEE Trans.\ Inf.\ Theory} \textbf{25}(1), 1--7 (1979).
+
+\bibitem{Knuth1994}
+D.~E.~Knuth,
+``The sandwich theorem,''
+\emph{Electron.\ J.\ Combin.} \textbf{1}, A1 (1994).
+
+\bibitem{KargerMotwaniSudan1998}
+D.~Karger, R.~Motwani, and M.~Sudan,
+``Approximate graph coloring by semidefinite programming,''
+\emph{J.\ ACM} \textbf{45}(2), 246--265 (1998).
+
+\bibitem{Alon1994}
+N.~Alon,
+``Explicit Ramsey graphs and orthonormal labelings,''
+\emph{Electron.\ J.\ Combin.} \textbf{1}, R12 (1994).
+
+\bibitem{AlonKahale1998}
+N.~Alon and N.~Kahale,
+``Approximating the independence number via the $\vartheta$-function,''
+\emph{Math.\ Program.} \textbf{80}, 253--264 (1998).
+
+\bibitem{BerndtEvansWilliams1998}
+B.~C.~Berndt, R.~J.~Evans, and K.~S.~Williams,
+\emph{Gauss and Jacobi Sums},
+Canadian Mathematical Society Series of Monographs and Advanced Texts, Wiley, New York (1998).
+
+\bibitem{LachaudWolfmann1990}
+G.~Lachaud and J.~Wolfmann,
+``The weights of the orthogonals of the extended quadratic binary Goppa codes,''
+\emph{IEEE Trans.\ Inf.\ Theory} \textbf{36}(3), 686--692 (1990).
+
+\bibitem{BrouwerVanMaldeghem2022}
+A.~E.~Brouwer and H.~Van~Maldeghem,
+\emph{Strongly Regular Graphs},
+Encyclopedia of Mathematics and Its Applications, Vol.~182, Cambridge University Press (2022).
+
+\bibitem{CabelloSeveriniWinter2014}
+A.~Cabello, S.~Severini, and A.~Winter,
+``Graph-theoretic approach to quantum correlations,''
+\emph{Phys.\ Rev.\ Lett.} \textbf{112}, 040401 (2014).
+
+\end{thebibliography}
+
+\end{document}

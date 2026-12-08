@@ -1,0 +1,268 @@
+{
+  "ast_audit": {
+    "status": "ZERO_FLOAT_AST_CLEAN",
+    "float_literals": 0,
+    "float_calls": 0,
+    "banned_imports": []
+  },
+  "suite_A_structure_and_classification": {
+    "gauss_dickson_primes_le_5000": [
+      17,
+      41
+    ],
+    "gauss_dickson_unique_17_41": true,
+    "G17_tf_and_edges": {
+      "pass": true,
+      "edges": 34
+    },
+    "G41_tf_and_edges": {
+      "pass": true,
+      "edges": 205
+    },
+    "G40_tf_and_edges": {
+      "pass": true,
+      "edges": 220
+    },
+    "G36_tf_and_edges": {
+      "pass": true,
+      "edges": 148
+    },
+    "U16_binary_exact": {
+      "k": 1,
+      "n": 16,
+      "d": 5,
+      "prim_ok": true,
+      "tri_free": true,
+      "lmin": -3,
+      "lmax_nt": 1,
+      "matches_lachaud_wolfmann": true,
+      "theta_bar_exact": "8/3",
+      "theta_bar_dec": "2.666666666667",
+      "pass": true
+    },
+    "U256_binary_exact": {
+      "k": 2,
+      "n": 256,
+      "d": 17,
+      "prim_ok": true,
+      "tri_free": true,
+      "lmin": -7,
+      "lmax_nt": 5,
+      "matches_lachaud_wolfmann": true,
+      "theta_bar_exact": "24/7",
+      "theta_bar_dec": "3.428571428571",
+      "pass": true
+    },
+    "circulant_counts_exact": {
+      "total_all_nonempty": 23960,
+      "total_inclusion_maximal": 1898,
+      "total_all_nonempty_le_39": 16219,
+      "total_inclusion_maximal_le_39": 1405,
+      "pass": true
+    },
+    "pass": true
+  },
+  "suite_B_rational_ldl_certificates": {
+    "Q41_closed_form": {
+      "pass": true,
+      "tr": 2009,
+      "sum": 6109,
+      "ratio_exact": "149/49",
+      "ratio_dec": "3.040816326531",
+      "gt_3": true,
+      "ldl_all_pivots_pos": true,
+      "min_pivot_dec": "1.137476"
+    },
+    "Q41_minus_1v_n40": {
+      "pass": true,
+      "tr": 194880,
+      "sum": 584880,
+      "ratio_exact": "2437/812",
+      "ratio_dec": "3.001231527094",
+      "gt_3": true,
+      "ldl_all_pivots_pos": true,
+      "min_pivot_dec": "0.721694"
+    },
+    "Q40_minimal_circulant": {
+      "pass": true,
+      "tr": 100080,
+      "sum": 302800,
+      "ratio_exact": "3785/1251",
+      "ratio_dec": "3.025579536371",
+      "gt_3": true,
+      "ldl_all_pivots_pos": true,
+      "min_pivot_dec": "6.516169"
+    },
+    "Q36_record_n36": {
+      "pass": true,
+      "tr": 1000577,
+      "sum": 3006271,
+      "ratio_exact": "3006271/1000577",
+      "ratio_dec": "3.004537381931",
+      "gt_3": true,
+      "ldl_all_pivots_pos": true,
+      "min_pivot_dec": "33.299175"
+    },
+    "U36_dual_upper_n36": {
+      "pass": true,
+      "u_num": 300572,
+      "D_dual": 100000,
+      "upper_exact": "75143/25000",
+      "upper_dec": "3.005720000000",
+      "ldl_all_pivots_pos": true,
+      "min_pivot_dec": "6.317547"
+    },
+    "G36_bilateral_bracket_valid": true,
+    "pass": true
+  },
+  "suite_C_spectral_enclosures_and_separation": {
+    "G41_lmin_dec": "-4.871865740130257",
+    "G41_theta_bar_dec": "3.052601720451482",
+    "G41_theta_bar_width_lt_1e20": true,
+    "G17_lmin_dec": "-2.905703544217741",
+    "G17_theta_bar_dec": "2.376602925635643",
+    "G40_alt_eig_minus9": true,
+    "G40_hoffman_exact": "20/9",
+    "G40_strict_hoffman_lovasz_separation": true,
+    "pass": true
+  },
+  "suite_D_red_team": {
+    "caught": 26,
+    "total": 26,
+    "pass": true,
+    "mutations": [
+      {
+        "id": "M01",
+        "desc": "Inject triangle into G17",
+        "caught": true
+      },
+      {
+        "id": "M02",
+        "desc": "Inject triangle into G41",
+        "caught": true
+      },
+      {
+        "id": "M03",
+        "desc": "Inject triangle into G40",
+        "caught": true
+      },
+      {
+        "id": "M04",
+        "desc": "Inject triangle into G36",
+        "caught": true
+      },
+      {
+        "id": "M05",
+        "desc": "Self-loop injected in G36",
+        "caught": true
+      },
+      {
+        "id": "M06",
+        "desc": "Asymmetry injected in G36",
+        "caught": true
+      },
+      {
+        "id": "M07",
+        "desc": "Non-edge support violation in Q41",
+        "caught": true
+      },
+      {
+        "id": "M08",
+        "desc": "Non-edge support violation in Q41-v",
+        "caught": true
+      },
+      {
+        "id": "M09",
+        "desc": "Non-edge support violation in Q40",
+        "caught": true
+      },
+      {
+        "id": "M10",
+        "desc": "Non-edge support violation in Q36",
+        "caught": true
+      },
+      {
+        "id": "M11",
+        "desc": "Break PSD of Q41 (diag 49->48)",
+        "caught": true
+      },
+      {
+        "id": "M12",
+        "desc": "Break PSD of Q41-v (diag -100)",
+        "caught": true
+      },
+      {
+        "id": "M13",
+        "desc": "Break PSD of Q40 (diag -10)",
+        "caught": true
+      },
+      {
+        "id": "M14",
+        "desc": "Break PSD of Q36 (diag -100)",
+        "caught": true
+      },
+      {
+        "id": "M15",
+        "desc": "Break >3 ratio of Q41 (diag 49->51)",
+        "caught": true
+      },
+      {
+        "id": "M16",
+        "desc": "Break >3 ratio of Q41-v (diag +100)",
+        "caught": true
+      },
+      {
+        "id": "M17",
+        "desc": "Break >3 ratio of Q40 (diag +50)",
+        "caught": true
+      },
+      {
+        "id": "M18",
+        "desc": "Break >3 ratio of Q36 (diag +500)",
+        "caught": true
+      },
+      {
+        "id": "M19",
+        "desc": "Asymmetry in Q40",
+        "caught": true
+      },
+      {
+        "id": "M20",
+        "desc": "Asymmetry in Q36",
+        "caught": true
+      },
+      {
+        "id": "M21",
+        "desc": "Corrupted f41(-5) sign check",
+        "caught": true
+      },
+      {
+        "id": "M22",
+        "desc": "Odd-m U(8^2)=F_64 must contain triangles (3 | 9)",
+        "caught": true
+      },
+      {
+        "id": "M23",
+        "desc": "Corrupted alternating eigenvector of G40",
+        "caught": true
+      },
+      {
+        "id": "M24",
+        "desc": "Gauss-Dickson p=73 must contain triangles",
+        "caught": true
+      },
+      {
+        "id": "M25",
+        "desc": "Edge support violation in dual Y36",
+        "caught": true
+      },
+      {
+        "id": "M26",
+        "desc": "Break dual PSD of U36 (lower u_num by 100)",
+        "caught": true
+      }
+    ]
+  },
+  "all_pass": true,
+  "master_sha256": "0089b6a71a9f862920d9bdd7facb67258aee65a10d5d1d1d99ee00c1e8feaf54"
+}

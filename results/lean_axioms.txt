@@ -1,0 +1,33 @@
+'LovaszTriangleFree.gauss_dickson_quartic_diophantine_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszTriangleFree.g41_gauss_period_strictly_above_minus_five' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszTriangleFree.g41_gauss_period_strictly_above_minus_49_10' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszTriangleFree.g41_primal_certificate_exceeds_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.unitary_norm_triangle_free_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.unitary_norm_ring_identity_cube_root' depends on axioms: [propext]
+'LovaszTriangleFree.binary_kloosterman_exact_theta_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.binary_kloosterman_exceeds_three_for_k_ge_2' depends on axioms: [propext, Quot.sound]
+'LovaszTriangleFree.binary_kloosterman_exceeds_five_and_asymptotic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszTriangleFree.unitary_norm_weil_threshold_q_ge_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.cauchy_star_degree_barrier_ge_five' depends on axioms: [propext, Quot.sound]
+'LovaszTriangleFree.cubic_moment_hoffman_vertex_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.hoffman_singleton_subgraphs_petersen_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'LovaszTriangleFree.csw_quantum_contextuality_ratio_exceeds_three_halves' depends on axioms: [propext, Quot.sound]
+'LovaszTriangleFree.cert_g17_quartic_triangle_free_and_4regular' does not depend on any axioms
+'LovaszTriangleFree.cert_g41_quartic_triangle_free_and_10regular' does not depend on any axioms
+'LovaszTriangleFree.cert_g41_quotient_matrix_and_charpoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LovaszTriangleFree.cert_g40_circulant_triangle_free_and_11regular' does not depend on any axioms
+'LovaszTriangleFree.cert_g36_record_triangle_free_and_148_edges' depends on axioms: [propext]
+'LovaszTriangleFree.cert_primal_support_and_trace_ratios_gt_three' depends on axioms: [propext]
+'LovaszTriangleFree.unbounded_hoffman_lovasz_separation_cartesian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
